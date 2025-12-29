@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Task List</title>
+
+<style>
+body{
+  background : #97c4ff;
+  font-family:Arial;
+}
+.box{
+  width : 300px;
+  background:white;
+  margin:60px auto;
+  padding:15px;
+  border-radius:8px;
+}
+h3{
+  text-align:center;
+}
+input{
+  width:70%;
+  padding:6px;
+}
+button{
+  padding:6px 10px;
+}
+.item{
+  background:#e6f0ff;
+  margin-top:8px;
+  padding:6px;
+  border-radius:6px;
+  display:flex;
+  justify-content:space-between;
+}
+.remove{
+  background:red;
+  color:white;
+  border:none;
+  padding:3px 6px;
+}
+</style>
+</head>
+
+<body>
+<div class="box">
+  <h3>Task List</h3>
+
+  <input id="task" type="text">
+  <button id="addBtn">Add</button>
+
+  <div id="list"></div>
+</div>
+
+<script>
+function addTask(){
+  let t = document.getElementById("task");
+  let v = t.value.trim();
+  if(v==="") return;
+
+  let d = document.createElement("div");
+  d.className = "item";
+
+  let s = document.createElement("span");
+  s.textContent = v;
+
+  let b = document.createElement("button");
+  b.className = "remove";
+  b.textContent = "X";
+  b.onclick = () => d.remove();
+
+  d.appendChild(s);
+  d.appendChild(b);
+  document.getElementById("list").appendChild(d);
+
+  t.value = "";
+}
+
+document.getElementById("addBtn").addEventListener("click", addTask);
+
+document.getElementById("task").addEventListener("keydown", function(e){
+  if(e.key === "Enter") addTask();
+});
+</script>
+</body>
+</html>
